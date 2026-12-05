@@ -1,33 +1,32 @@
-// Two Sum: Brute Force
-// Idea: for each number, work out the "partner" it needs
-// (target - number), then search the rest of the array for that partner.
+// Two Sum: Hash Map (Optimal)
+// Idea: walk through the array ONCE.
+// For each number, check whether its partner was already seen.
+// The map remembers: number → position.
 
 class Solution {
 public:
     vector<int> twoSum(vector<int>& nums, int target) {
 
-        // i picks a number, one at a time
+        // memory box: number → its position
+        unordered_map<int, int> seen;
+
         for (int i = 0; i < nums.size(); i++) {
 
             // the partner we need: nums[i] + digit = target
-            // e.g. target 9, nums[i] = 2 → we need 7
             int digit = target - nums[i];
 
-            // j searches every number AFTER i for the partner
-            // (starting at i+1, so we never use the same element twice)
-            for (int j = i + 1; j < nums.size(); j++) {
+            // have we already seen the partner?
+            if (seen.count(digit)) {
+                // yes → return the partner's position and mine
+                return {seen[digit], i};
+            }
 
-                // found the partner → return both positions
-                if (nums[j] == digit) {
-                    return {i, j};
-                }
+            // not yet → remember this number and where it is
+            seen[nums[i]] = i;
 
-            } // inner loop ends
+        } // loop ends
 
-        } // outer loop ends
-
-        // no pair found (never happens here, since an answer always exists,
-        // but C++ needs a return on every path)
+        // never happens (an answer always exists), but C++ needs it
         return {};
 
     } // function ends
